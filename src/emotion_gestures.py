@@ -14,7 +14,7 @@ import cv2
 import numpy as np
 import mediapipe as mp
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # project root (this file lives in src/)
 POSE_MODEL_PATH = os.path.join(BASE_DIR, "pose_landmarker_lite.task")
 HAND_MODEL_PATH = os.path.join(BASE_DIR, "hand_landmarker.task")
 AUDIO_DIR = os.path.join(BASE_DIR, "audio")

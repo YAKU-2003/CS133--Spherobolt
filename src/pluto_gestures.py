@@ -31,7 +31,7 @@ from spherov2 import scanner
 from spherov2.sphero_edu import SpheroEduAPI
 from spherov2.types import Color
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # project root (this file lives in src/)
 POSE_MODEL_PATH = os.path.join(BASE_DIR, "pose_landmarker_lite.task")
 HAND_MODEL_PATH = os.path.join(BASE_DIR, "hand_landmarker.task")
 AUDIO_DIR = os.path.join(BASE_DIR, "audio")
