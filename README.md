@@ -1,4 +1,15 @@
-# CS133 — Sphero BOLT: Pluto
+# CS133 — Sphero BOLT: Pluto → Arthur
+
+| Assignment | Folder |
+|---|---|
+| 1. Gestures and social cues (Pluto) | this README, `src/pluto_final.py` |
+| 2. Social interaction | [`assignment2_social_interaction/`](assignment2_social_interaction/) |
+| 3. Closed-loop behavior (state machine + A*) | [`assignment3_closed_loop/`](assignment3_closed_loop/) |
+
+All code lives in `src/`; the scripts share modules, so each assignment
+folder holds its write-up and a README pointing to its scripts.
+
+## Assignment 1: Pluto
 
 A webcam-gesture-controlled Sphero BOLT ("Pluto") built for CS133. Uses
 MediaPipe's Pose + Hand Landmarkers to recognize six gestures grouped into
