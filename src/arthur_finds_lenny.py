@@ -237,9 +237,9 @@ _last_clip = None
 
 
 def say_random_line():
-    """Play a random clip from VOICE_DIR (never the same one twice in a row)."""
+    """Play a random Lenny clip from VOICE_DIR (never the same one twice in a row)."""
     global _last_clip
-    clips = sorted(c for c in glob.glob(os.path.join(VOICE_DIR, "*.mp3"))
+    clips = sorted(c for c in glob.glob(os.path.join(VOICE_DIR, "*lenny*.mp3"))   # only the Lenny lines
                    if os.path.basename(c) not in SKIP_CLIPS)
     if not clips:
         print(f"No clips found in {VOICE_DIR}")
@@ -247,11 +247,26 @@ def say_random_line():
     choices = [c for c in clips if c != _last_clip] or clips
     clip = random.choice(choices)
     _last_clip = clip
+    say(os.path.basename(clip))
+    return os.path.basename(clip)
+
+
+def say(name):
+    """Play VOICE_DIR/name without waiting; returns its length in seconds (0 if missing)."""
+    path = os.path.join(VOICE_DIR, name)
+    if not os.path.exists(path):
+        print(f"(missing clip: {path})")
+        return 0.0
     a = f"lenny{next(_alias)}"
     _mci.mciSendStringW(f"close {a}", None, 0, None)
-    _mci.mciSendStringW(f'open "{clip}" type mpegvideo alias {a}', None, 0, None)
+    _mci.mciSendStringW(f'open "{path}" type mpegvideo alias {a}', None, 0, None)
+    buf = ctypes.create_unicode_buffer(64)
+    _mci.mciSendStringW(f"status {a} length", buf, 64, None)
     _mci.mciSendStringW(f"play {a}", None, 0, None)
-    return os.path.basename(clip)
+    try:
+        return int(buf.value) / 1000
+    except ValueError:
+        return 3.0
 
 
 # ----------------------------------------------------------------------------
